@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="open_document_browser"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_browser"
+        android:shortcutShortLabel="@string/shortcut_browser_short"
+        android:shortcutLongLabel="@string/shortcut_browser_long">
+        <intent
+            android:action="com.quickpdf.android.ACTION_OPEN_BROWSER"
+            android:targetPackage="com.quickpdf.android"
+            android:targetClass="com.example.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="convert_existing_file"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_convert"
+        android:shortcutShortLabel="@string/shortcut_convert_short"
+        android:shortcutLongLabel="@string/shortcut_convert_long">
+        <intent
+            android:action="com.quickpdf.android.ACTION_CONVERT_FILE"
+            android:targetPackage="com.quickpdf.android"
+            android:targetClass="com.example.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="images_to_pdf"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_images"
+        android:shortcutShortLabel="@string/shortcut_images_short"
+        android:shortcutLongLabel="@string/shortcut_images_long">
+        <intent
+            android:action="com.quickpdf.android.ACTION_IMAGES_TO_PDF"
+            android:targetPackage="com.quickpdf.android"
+            android:targetClass="com.example.MainActivity" />
+    </shortcut>
+</shortcuts>

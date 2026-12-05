@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Document body with folded top-right corner, centered inside 66dp safe zone (x: 30..78, y: 24..84) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M35,25 L62,25 L75,38 L75,79 C75,81.76 72.76,84 70,84 L35,84 C32.24,84 30,81.76 30,79 L30,30 C30,27.24 32.24,25 35,25 Z" />
+    <!-- Subtle folded corner crease -->
+    <path
+        android:fillColor="#F5C6C8"
+        android:pathData="M62,25 L62,36 C62,37.1 62.9,38 64,38 L75,38 Z" />
+    <!-- Bold downward download arrow cut-in -->
+    <path
+        android:fillColor="#B71C22"
+        android:pathData="M50,45 L56,45 L56,60 L63,60 L53,72 L43,60 L50,60 Z" />
+    <!-- Clean download tray bar -->
+    <path
+        android:fillColor="#B71C22"
+        android:pathData="M41,75 L65,75 C66.1,75 67,75.9 67,77 C67,78.1 66.1,79 65,79 L41,79 C39.9,79 39,78.1 39,77 C39,75.9 39.9,75 41,75 Z" />
+</vector>

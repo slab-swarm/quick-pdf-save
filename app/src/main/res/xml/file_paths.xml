@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path
+        name="staged_pdfs"
+        path="quickpdf_stage/" />
+    <cache-path
+        name="exported_settings"
+        path="quickpdf_exports/" />
+</paths>

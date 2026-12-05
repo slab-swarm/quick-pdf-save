@@ -1,0 +1,2376 @@
+
+PROJECT: QuickPDF – One-Tap PDF Downloader & Converter
+
+DEVELOPMENT PLATFORM: Google AI Studio – Native Android Build Mode
+
+Act as a senior Android developer, Android framework specialist, browser integration engineer, PDF processing engineer, security engineer, UI/UX designer, performance optimization engineer and software testing engineer.
+
+Your responsibility is to DESIGN, IMPLEMENT, BUILD, TEST, DEBUG and POLISH a complete native Android application directly inside the current Google AI Studio workspace.
+
+Use the available Antigravity development agent, Android build environment, cloud emulator, code editor and testing capabilities.
+
+Do not merely describe the application, generate example code, create a visual prototype or provide development instructions.
+
+I want a functional Android application that I can install on my physical Android device.
+
+============================================================
+1. DEVELOPMENT ENVIRONMENT AND RESTRICTIONS
+============================================================
+
+I am using Google AI Studio, not GitHub or Codex.
+
+Therefore:
+
+- Do not require GitHub.
+- Do not require GitHub Actions.
+- Do not require GitLab.
+- Do not require external repositories for project hosting.
+- Do not require Android Studio installed on my computer.
+- Do not require a local Android emulator.
+- Do not require paid cloud build services.
+- Do not require a Google Play Developer account.
+- Do not require paid subscriptions or API credits for app operation.
+- Do not deploy this application as a website.
+- Do not create a Progressive Web App.
+- Do not create a React or Node.js application.
+- Do not wrap a website inside an Android application as a substitute for native functionality.
+- Do not deploy a backend server.
+
+Use Google AI Studio's native Android project environment.
+
+Respect Google AI Studio's supported architecture:
+
+- Single Android application module.
+- Single-activity architecture where required.
+- Kotlin.
+- Jetpack Compose.
+- Material 3.
+- Standard Android SDK.
+- Official AndroidX libraries.
+- Gradle Kotlin DSL.
+- No NDK or custom native C/C++ code.
+
+Adapt the internal architecture to these restrictions.
+
+Use additional Android platform components, such as PrintService, only when supported by the actual build environment.
+
+Before starting, inspect the available environment and determine:
+
+- Android SDK version.
+- Target and compile SDK availability.
+- Available Kotlin version.
+- Android Gradle Plugin version.
+- Gradle version.
+- Emulator Android version.
+- Ability to modify AndroidManifest.xml.
+- Ability to register Android share intent filters.
+- Ability to register Android services.
+- Ability to run unit tests.
+- Ability to run instrumented tests.
+- Ability to generate an APK.
+- Ability to export the complete project.
+- Available physical-device installation mechanisms.
+
+If a feature is restricted by Google AI Studio rather than Android itself, distinguish those limitations clearly.
+
+Never fabricate successful builds, tests, files or available capabilities.
+
+============================================================
+2. APPLICATION IDENTITY
+============================================================
+
+Application name: QuickPDF
+
+Application description:
+One-Tap PDF Downloader & Converter
+
+Package name:
+com.quickpdf.android
+
+Initial version:
+1.0.0
+
+Primary Android version:
+Android 16, API 36
+
+Minimum Android version:
+Android 10, API 29
+
+Primary physical device:
+Samsung Galaxy M53 5G
+
+Primary browser:
+Google Chrome
+
+Secondary browser compatibility:
+
+- Samsung Internet
+- Firefox
+- Microsoft Edge
+- Other compatible Android browsers
+- Android Files
+- PDF viewers
+- Applications supporting Android Sharesheet
+
+Architecture:
+Native Android
+
+Programming language:
+Kotlin
+
+User interface:
+Jetpack Compose with Material 3
+
+Application category:
+System sharing utility and PDF downloader.
+
+Application principles:
+
+- Completely free.
+- Open-source.
+- No advertisements.
+- No subscriptions.
+- No registration.
+- No login.
+- No analytics.
+- No telemetry.
+- No Firebase.
+- No Firestore.
+- No Gemini API.
+- No external AI APIs.
+- No API keys.
+- No cloud document processing.
+- No automatic uploads.
+- No backend server.
+- No root requirement.
+- No Shizuku requirement.
+- No VPN requirement.
+- No unnecessary permissions.
+- No unnecessary background services.
+- Lightweight.
+- Battery-friendly.
+- Privacy-focused.
+
+Google AI Studio is being used only to DEVELOP the application.
+
+The finished application must NOT depend on Google AI Studio, Gemini, Firebase or any AI service to function.
+
+All document processing must happen locally on the Android device.
+
+Internet access is permitted only when required to retrieve a document or webpage explicitly requested by the user.
+
+============================================================
+3. MY ACTUAL PROBLEM
+============================================================
+
+When I fill government examination application forms, admission forms, recruitment forms or government registrations, the website may show buttons or popups such as:
+
+- Click here to download application.
+- Print application.
+- View application.
+- Download confirmation.
+- Download receipt.
+- View admit card.
+- Print acknowledgement.
+
+After clicking such a button, the document opens inside Google Chrome.
+
+However, the displayed document may not have a normal downloadable PDF URL.
+
+It could be:
+
+- A real PDF file.
+- An HTML document formatted like a PDF.
+- A dynamically generated PDF.
+- A JavaScript-generated document.
+- A blob: URL.
+- A data: URL.
+- An authenticated document.
+- A POST-generated document.
+- A temporary document.
+- A document embedded inside an iframe.
+- A PDF.js document.
+- A popup-generated document.
+- A document opened in another browser tab.
+- A webpage containing application details.
+- A document dependent on Chrome cookies.
+- A document dependent on a browser session.
+- A document generated through window.print().
+- A document accessible for a limited duration.
+
+Currently, I may need to perform:
+
+Chrome
+  > Three-dot menu
+  > Share
+  > Print
+  > Save as PDF
+  > Select A4
+  > Select Portrait
+  > Save
+  > Select destination
+
+This is unnecessarily time-consuming.
+
+I want QuickPDF to eliminate as many of these steps as technically possible.
+
+============================================================
+4. PRIMARY REQUIRED WORKFLOW
+============================================================
+
+The desired workflow is:
+
+1. Open Chrome.
+2. Fill the government examination application.
+3. Click the website's download or print application button.
+4. Open the generated document.
+5. Tap Chrome's three-dot menu.
+6. Tap Share.
+7. Select QuickPDF.
+8. QuickPDF automatically obtains and processes the available document.
+9. Save the PDF directly to:
+
+   Internal Storage/Download/
+
+10. Return to Chrome.
+11. Show a completion notification.
+
+Default configuration:
+
+Operation mode: Instant Save
+Paper size: A4
+Orientation: Portrait
+Page range: All pages
+Margins: Automatic
+Scaling: Fit to page
+Aspect ratio: Preserved
+Filename: Automatic
+Destination: Downloads
+Quality: High
+Color: Original
+Preview: Disabled
+Confirmation: Disabled
+Overwrite existing files: Never
+Official Document Protection: Enabled
+Success notifications: Enabled
+
+When the actual document is available, there should be no unnecessary user interaction after selecting QuickPDF.
+
+Do not unnecessarily display:
+
+- Main dashboard.
+- Artificial splash screen.
+- File picker.
+- Confirmation dialog.
+- Paper size selection.
+- Orientation selection.
+- Preview screen.
+- Printing interface.
+
+Respect any unavoidable Android system splash screen, permission request or security interface.
+
+If the document cannot be acquired silently, provide the shortest safe alternative.
+
+Never silently save an incorrect document.
+
+============================================================
+5. IMPORTANT TECHNICAL FEASIBILITY INVESTIGATION
+============================================================
+
+Before implementing document acquisition, investigate the relevant official Android and Chromium documentation.
+
+Do not assume that Android Chrome's Share action provides:
+
+- Actual PDF bytes.
+- Complete webpage HTML.
+- Rendered DOM.
+- JavaScript execution context.
+- Browser cookies.
+- Browser authentication tokens.
+- Browser localStorage.
+- Browser sessionStorage.
+- POST request bodies.
+- Original HTTP responses.
+- Access to Chrome's private files.
+- Access to Chrome's internal memory.
+- Access to the content behind Chrome-generated blob URLs.
+
+A normal Android application cannot freely access another application's private browser session.
+
+A blob URL generated inside Chrome cannot ordinarily be fetched by an unrelated WebView.
+
+The standard Android PrintManager generally requires system-controlled printing UI.
+
+Creating a WebView PrintDocumentAdapter does not automatically guarantee reliable silent PDF generation.
+
+Investigate:
+
+- Android Sharesheet.
+- Intent.ACTION_SEND.
+- Intent.ACTION_SEND_MULTIPLE.
+- Intent.ACTION_VIEW.
+- ContentResolver.
+- ClipData.
+- Temporary URI permissions.
+- Android WebView.
+- Android PrintManager.
+- PrintDocumentAdapter.
+- Android PrintService.
+- PdfDocument.
+- PdfRenderer.
+- MediaStore.Downloads.
+- Android Storage Access Framework.
+- Android 16 background execution restrictions.
+- Android 16 security changes.
+- Samsung One UI behavior.
+
+Do not use:
+
+- Hidden APIs.
+- Reflection to bypass restrictions.
+- Root exploits.
+- Chrome security exploits.
+- Modified Chrome APKs.
+- Unauthorized browser data extraction.
+- Unauthorized accessibility monitoring.
+- Security bypasses.
+
+Create a CAPABILITY_MATRIX.md file.
+
+Classify every important document acquisition method as:
+
+- Supported.
+- Conditionally supported.
+- Requires user interaction.
+- Unsupported by Android or Chrome.
+- Unsupported by Google AI Studio.
+- Implemented but not runtime verified.
+
+Do not fake support.
+
+============================================================
+6. HYBRID DOCUMENT ACQUISITION ENGINE
+============================================================
+
+Implement a deterministic DocumentAcquisitionEngine.
+
+The engine must intelligently select the safest, fastest and most accurate available acquisition method.
+
+Do not use any online AI model.
+
+Do not run multiple resource-intensive acquisition methods simultaneously.
+
+Use the following methods in an appropriate priority order.
+
+------------------------------------------------------------
+METHOD A: DIRECT PDF FILE ACQUISITION
+------------------------------------------------------------
+
+When an application shares an actual PDF using:
+
+- ACTION_SEND.
+- ACTION_SEND_MULTIPLE.
+- ACTION_VIEW.
+- EXTRA_STREAM.
+- ClipData.
+- content:// URI.
+- Other officially supported file-sharing mechanisms.
+
+QuickPDF must:
+
+1. Obtain the authorized input stream.
+2. Safely stage the source file.
+3. Validate the document.
+4. Detect actual PDF format.
+5. Detect original page dimensions.
+6. Detect encryption and digital signatures where supported.
+7. Apply the selected document settings when safe.
+8. Save directly to Downloads.
+9. Validate the saved file.
+10. Notify the user.
+
+Prefer byte-for-byte preservation when the document already matches the user's settings.
+
+Do not regenerate existing PDFs unnecessarily.
+
+Acquire shared content before temporary URI permissions expire.
+
+------------------------------------------------------------
+METHOD B: DIRECT PDF URL
+------------------------------------------------------------
+
+When a normal HTTP or HTTPS document URL is shared:
+
+- Retrieve only the requested resource.
+- Handle legitimate HTTP redirects.
+- Support URLs without a .pdf extension.
+- Inspect Content-Type.
+- Inspect actual document contents.
+- Inspect Content-Disposition.
+- Support international filenames.
+- Support chunked responses.
+- Support unknown Content-Length.
+- Handle slow network connections.
+- Handle interrupted downloads.
+- Handle expired URLs.
+- Handle network timeouts.
+- Prevent redirect loops.
+- Reject invalid TLS certificates.
+- Prevent HTTPS-to-HTTP downgrades by default.
+- Apply reasonable download size limits.
+- Block unsafe URI schemes.
+- Prevent unintended requests to local or private network services.
+
+Do not assume the shared URL is accessible without the original browser session.
+
+Never save a login page, CAPTCHA page or error page as though it were the requested PDF.
+
+If the content cannot be identified reliably, request user confirmation or offer another acquisition method.
+
+------------------------------------------------------------
+METHOD C: HTML WEBPAGE TO PDF
+------------------------------------------------------------
+
+When a normal accessible webpage is shared:
+
+- Use a secure rendering environment.
+- Prefer supported Android WebView capabilities.
+- Investigate supported webpage-to-PDF methods.
+- Respect print-specific CSS when available.
+- Preserve text and layout.
+- Preserve images and fonts.
+- Wait appropriately for relevant resources to load.
+- Support long webpages.
+- Support multiple-page output.
+- Support English, Hindi, Gujarati and Unicode.
+- Preserve searchable and selectable text wherever feasible.
+- Avoid screenshot-only output by default.
+- Detect incomplete rendering.
+- Detect page truncation.
+- Detect unexpected blank pages.
+
+Investigate whether direct PrintDocumentAdapter-based generation is supported and reliable using public APIs.
+
+If reliable silent HTML-to-PDF conversion is unavailable, provide the closest supported fallback.
+
+Do not implement a fragile private-API workaround.
+
+Do not claim successful conversion of an incomplete webpage or login screen.
+
+Do not pretend that a screenshot represents the original PDF.
+
+------------------------------------------------------------
+METHOD D: SHARED HTML, TEXT AND DATA URLS
+------------------------------------------------------------
+
+Support:
+
+- text/plain.
+- text/html.
+- application/xhtml+xml.
+- HTML attachments.
+- Supported data URLs.
+- Shared document bytes.
+- Supported images.
+
+If the actual HTML or document content is available in the share intent, process that content locally.
+
+Sanitize unsafe HTML.
+
+Never execute arbitrary shared text as JavaScript.
+
+Do not automatically convert an inaccessible document URL into a PDF containing only the URL text and report that as success.
+
+Distinguish:
+
+- A user explicitly requesting text-to-PDF.
+- A user attempting to retrieve a document referenced by text.
+
+------------------------------------------------------------
+METHOD E: OPTIONAL BUILT-IN DOCUMENT BROWSER
+------------------------------------------------------------
+
+Implement an optional lightweight WebView-based document browser.
+
+Purpose:
+
+If Chrome shares an inaccessible URL, the user can optionally open the website inside QuickPDF and generate the document within QuickPDF's own authorized browser session.
+
+This browser is not intended to replace Chrome.
+
+Include:
+
+- URL address bar.
+- Back.
+- Forward.
+- Reload.
+- Stop loading.
+- Popup handling.
+- Normal website authentication.
+- JavaScript support when necessary.
+- Cookie management.
+- File download handling.
+- Document detection.
+- Save current document.
+- Convert current webpage to PDF.
+- Clear cookies and website data.
+- Private session mode where feasible.
+- User-approved file uploads.
+
+Investigate handling:
+
+- blob: URLs created within QuickPDF's own WebView.
+- data: URLs.
+- JavaScript-generated PDFs.
+- Window.open().
+- New popup windows.
+- Embedded documents.
+- PDF.js.
+- Content-Disposition.
+- Authenticated GET downloads.
+- POST-generated documents.
+- In-memory PDF objects.
+
+For blob URLs legitimately generated inside QuickPDF's own WebView, investigate extracting the bytes from the correct authorized JavaScript context.
+
+Any JavaScript bridge must be:
+
+- Narrowly scoped.
+- Origin-aware.
+- Restricted to authorized document operations.
+- Size-limited.
+- Protected against untrusted frames.
+- Disabled when unnecessary.
+
+Never expose a broad privileged JavaScript interface.
+
+Do not load arbitrary file:// paths.
+
+Never collect or intercept passwords or OTPs.
+
+Never automatically replay POST requests that could:
+
+- Submit applications.
+- Perform transactions.
+- Make payments.
+- Change account information.
+- Duplicate form submissions.
+
+Never bypass CAPTCHA, authentication, OTP, payment or website security controls.
+
+Clearly explain that Chrome's authenticated session does not automatically transfer into QuickPDF.
+
+Some websites may block WebView authentication. Handle this honestly.
+
+------------------------------------------------------------
+METHOD F: VIRTUAL PDF PRINTER
+------------------------------------------------------------
+
+This is an important fallback for documents that Chrome can print but cannot directly share.
+
+Investigate implementing an Android PrintService using official Android APIs.
+
+Suggested printer name:
+
+QuickPDF – Save to Downloads
+
+After the user explicitly enables this print service through Android system settings, it should appear as a virtual printer.
+
+When the user submits an authorized print job:
+
+- Receive the print document.
+- Obtain PDF data through PrintDocument.getData().
+- Stage and validate the document.
+- Automatically save it in Downloads.
+- Apply filename rules.
+- Handle duplicate filenames.
+- Correctly report print job status.
+- Handle cancellation.
+- Show a completion notification.
+- Avoid a second destination-selection dialog.
+
+Advertise appropriate printer capabilities:
+
+- A4 paper size.
+- Portrait-oriented defaults where supported.
+- Landscape support.
+- Other supported paper sizes.
+- Appropriate print resolution.
+- Color support.
+
+Investigate PrinterDiscoverySession, PrinterInfo and PrinterCapabilitiesInfo.
+
+Handle print job lifecycle correctly.
+
+Never claim that the virtual printer removes mandatory Android printing UI.
+
+The intended fallback workflow is:
+
+Chrome
+  > Share
+  > Print
+  > QuickPDF – Save to Downloads
+  > Submit print job
+  > Automatic saving
+
+If Google AI Studio cannot register or build a PrintService, document the environment limitation.
+
+Do not create a fake printer interface inside the app and call it an Android system printer.
+
+------------------------------------------------------------
+METHOD G: OPTIONAL GUIDED PRINT AUTOMATION
+------------------------------------------------------------
+
+Investigate whether a narrowly scoped, explicitly user-enabled AccessibilityService could safely reduce repetitive printing steps.
+
+This feature must remain optional.
+
+Basic application functionality must not depend on accessibility permissions.
+
+If implemented:
+
+- Disabled by default.
+- Explain the permission clearly.
+- Obtain explicit user approval.
+- Operate only during a deliberate user-triggered PDF-saving operation.
+- Restrict operations to relevant Chrome and Android printing interfaces.
+- Identify controls using accessible semantics or resource IDs.
+- Never use blind screen-coordinate tapping.
+- Stop on unknown interfaces.
+- Provide a strict timeout.
+- Provide an immediate cancellation mechanism.
+- Never read or store credentials.
+- Never collect OTPs.
+- Never monitor unrelated applications.
+- Never automate payments.
+- Never submit government examination forms.
+- Never dismiss Android security prompts.
+- Never bypass required user confirmation.
+- Never store accessibility event contents.
+
+Investigate Android 16 and Samsung One UI limitations.
+
+If this cannot be implemented safely and reliably, exclude it and document the reason.
+
+Do not delay the entire application because of this optional feature.
+
+------------------------------------------------------------
+METHOD H: OPTIONAL SCREEN CAPTURE FALLBACK
+------------------------------------------------------------
+
+Provide an optional last-resort method when appropriate.
+
+Use only official Android screen capture mechanisms with explicit user consent.
+
+Requirements:
+
+- Never bypass FLAG_SECURE.
+- Never bypass Android screen capture permissions.
+- Clearly label the result as an image-based PDF.
+- Do not claim to capture an entire webpage if only the visible screen was captured.
+- Preserve practical image resolution.
+- Allow multiple user-selected screenshots to be combined into one PDF.
+- Allow page preview and ordering.
+
+This is not the default acquisition method.
+
+============================================================
+7. DOCUMENT ACQUISITION DECISION ENGINE
+============================================================
+
+Implement an explainable decision engine similar to:
+
+Shared content received
+    |
+    +-- Readable PDF stream?
+    |      YES -> Validate and preserve or safely transform.
+    |
+    +-- Actual document bytes?
+    |      YES -> Validate and process.
+    |
+    +-- Accessible PDF URL?
+    |      YES -> Download and validate.
+    |
+    +-- Complete HTML provided?
+    |      YES -> Convert if supported.
+    |
+    +-- Accessible webpage URL?
+    |      YES -> Render and convert if reliable.
+    |
+    +-- External browser blob or session-dependent document?
+    |      YES -> Offer virtual printer or own browser.
+    |
+    +-- User-authorized image input?
+    |      YES -> Image-to-PDF conversion.
+    |
+    +-- No reliable acquisition method?
+           -> Explain the limitation and offer a safe fallback.
+
+Prefer actual document bytes over URLs.
+
+Do not classify input solely by file extension.
+
+Detect:
+
+- Wrong MIME types.
+- Missing MIME types.
+- Incorrect server responses.
+- Unsupported input types.
+- Ambiguous shared text.
+- Expired browser sessions.
+- Corrupted documents.
+
+If processing fails, explain what QuickPDF received and why that input could not be converted.
+
+Do not expose sensitive URLs or authentication tokens in error messages.
+
+============================================================
+8. PDF PAGE SIZE AND ORIENTATION
+============================================================
+
+Support:
+
+- Original page dimensions.
+- A0.
+- A1.
+- A2.
+- A3.
+- A4.
+- A5.
+- A6.
+- Letter.
+- Legal.
+- Tabloid.
+- Custom page dimensions.
+
+Custom dimension units:
+
+- Millimeters.
+- Centimeters.
+- Inches.
+
+Default:
+
+A4 Portrait
+210 x 297 mm
+
+A4 portrait PDF dimensions:
+
+Approximately 595.28 x 841.89 PDF points.
+
+Support orientations:
+
+- Portrait.
+- Landscape.
+- Automatic.
+- Preserve original.
+
+Support scaling:
+
+- Fit to page.
+- Shrink oversized pages only.
+- Actual size.
+- Custom percentage.
+- Preserve original aspect ratio.
+
+Support:
+
+- No margins.
+- Automatic margins.
+- Custom margins.
+- Horizontal centering.
+- Vertical centering.
+- Page rotation.
+- Selected page range.
+- Mixed page sizes.
+- Mixed orientations.
+- Multi-page documents.
+
+Never disproportionately stretch:
+
+- Text.
+- Photographs.
+- Signatures.
+- QR codes.
+- Barcodes.
+- Official stamps.
+
+Do not confuse physical paper dimensions with display resolution.
+
+If actual-size mode cannot fit the selected paper without cropping, warn the user rather than silently clipping content.
+
+============================================================
+9. OFFICIAL DOCUMENT PROTECTION
+============================================================
+
+This is a mandatory feature enabled by default.
+
+Government documents may contain:
+
+- Digital signatures.
+- QR codes.
+- Barcodes.
+- Interactive forms.
+- Official seals.
+- Annotations.
+- Embedded fonts.
+- Searchable text.
+- Hyperlinks.
+- Important vector graphics.
+
+Changing a digitally signed PDF may invalidate its signature.
+
+Therefore:
+
+- Preserve signed PDFs byte-for-byte by default.
+- Preserve encrypted or protected documents when safe transformation cannot be established.
+- Never silently invalidate signatures.
+- Never overwrite original documents.
+- Never remove security restrictions.
+- Never falsely claim that a signature is valid merely because a signature field exists.
+- Warn before creating a transformed copy of a protected document.
+- Prefer vector-preserving transformations.
+- Preserve searchable and selectable text where possible.
+- Preserve interactive fields and annotations where technically possible.
+
+If preserving important document properties conflicts with A4 conversion, official document protection takes priority.
+
+Example:
+
+The source is a digitally signed Letter-size PDF.
+
+Expected behavior:
+
+Save the original document unchanged and indicate that the original dimensions were preserved to protect the document.
+
+Do not rasterize such a document automatically.
+
+If signature detection or document feature detection is uncertain, use a conservative preservation strategy.
+
+============================================================
+10. DOWNLOAD BEHAVIOR MODES
+============================================================
+
+Implement four modes.
+
+MODE 1: INSTANT SAVE — DEFAULT
+
+After selecting QuickPDF:
+
+- Obtain available document content.
+- Apply default settings when safe.
+- Automatically choose filename.
+- Save directly to Downloads.
+- Return to the source application when Android allows.
+- Show completion notification.
+- No unnecessary confirmation.
+
+MODE 2: QUICK SETTINGS
+
+Show a compact Material 3 bottom sheet containing:
+
+- Filename.
+- Page size.
+- Orientation.
+- Quality.
+- Destination.
+- Preview toggle.
+- Save button.
+- Cancel button.
+
+MODE 3: ALWAYS ASK
+
+Allow the user to individually configure which settings should be requested before saving.
+
+[ ] Ask filename
+[ ] Ask page size
+[ ] Ask orientation
+[ ] Ask margins
+[ ] Ask scaling
+[ ] Ask page range
+[ ] Ask quality
+[ ] Ask destination
+[ ] Show preview
+
+Do not show unnecessary settings that the user has not enabled.
+
+MODE 4: ORIGINAL DOCUMENT
+
+- Save original PDF bytes.
+- Do not resize.
+- Do not compress.
+- Do not flatten.
+- Do not alter signatures.
+- Do not change metadata.
+- Verify source and saved output hashes.
+
+============================================================
+11. ANDROID SHARE MENU INTEGRATION
+============================================================
+
+The installed application must appear inside the real Android Sharesheet.
+
+Suggested share target label:
+
+QuickPDF – Save as PDF
+
+Register appropriate intent filters using AndroidManifest.xml.
+
+Support:
+
+- ACTION_SEND.
+- ACTION_SEND_MULTIPLE.
+- ACTION_VIEW for appropriate PDF content.
+
+Relevant MIME types:
+
+- application/pdf
+- text/plain
+- text/html
+- application/xhtml+xml
+- image/*
+- application/octet-stream with content validation
+
+Do not unnecessarily claim unrelated file types.
+
+Handle:
+
+- EXTRA_STREAM.
+- EXTRA_TEXT.
+- EXTRA_HTML_TEXT.
+- EXTRA_SUBJECT.
+- ClipData.
+- Temporary URI permissions.
+- Multiple files.
+- Missing MIME types.
+- Incorrect MIME types.
+- Multiple URLs.
+- Shared data containing both URL and actual bytes.
+- New intents delivered to an existing application instance.
+- Multiple simultaneous sharing requests.
+
+Respect AI Studio's single-activity limitation.
+
+If a dedicated ShareReceiverActivity is unsupported, implement equivalent share-routing logic inside MainActivity.
+
+Use onCreate and onNewIntent appropriately.
+
+Avoid opening the main dashboard in Instant Save mode.
+
+Use minimal processing UI only when required.
+
+Do not create a fake visual Sharesheet as a substitute for actual Android system integration.
+
+Handle Android task-stack behavior carefully.
+
+When processing finishes, close the temporary share flow and return to the previous application where supported.
+
+============================================================
+12. STORAGE AND FILE MANAGEMENT
+============================================================
+
+Default output location:
+
+Internal Storage/Download/
+
+Optional output locations:
+
+Download/QuickPDF/
+User-authorized supported directory.
+
+Use appropriate official Android APIs:
+
+- MediaStore.Downloads.
+- ContentResolver.
+- Storage Access Framework.
+- FileProvider where necessary.
+
+Do not request MANAGE_EXTERNAL_STORAGE.
+
+Do not request broad access to the user's personal files.
+
+Only access:
+
+- Explicitly shared documents.
+- Files selected by the user.
+- Files created by QuickPDF.
+- Directories explicitly authorized by the user.
+
+Saving requirements:
+
+- Write to a safe temporary destination.
+- Use MediaStore IS_PENDING where appropriate.
+- Validate the complete document before publishing.
+- Never publish incomplete PDF files as successful downloads.
+- Handle insufficient storage.
+- Handle unavailable SD cards.
+- Handle revoked directory permissions.
+- Handle concurrent downloads.
+- Handle filename collisions.
+- Handle process death during saving.
+- Handle interrupted operations.
+- Clean abandoned temporary files.
+- Recover safely after application restart.
+
+Never delete or overwrite unrelated files.
+
+Default duplicate behavior: Keep both.
+
+============================================================
+13. AUTOMATIC FILE NAMING
+============================================================
+
+Use the following priority:
+
+1. Valid server-provided filename.
+2. Original shared file display name.
+3. Reliable PDF title metadata.
+4. Suitable webpage title.
+5. Source domain and timestamp.
+6. Generic timestamp-based filename.
+
+Examples:
+
+Examination_Application.pdf
+Application_Receipt.pdf
+Admit_Card.pdf
+Recruitment_Application_20261205.pdf
+Document_20261205_172245.pdf
+
+Duplicate names:
+
+Application.pdf
+Application (1).pdf
+Application (2).pdf
+
+Support naming templates:
+
+{title}
+{domain}_{date}
+{title}_{date}
+{title}_{datetime}
+
+Support configurable date and time formats.
+
+Sanitize filenames against:
+
+- Illegal characters.
+- Path traversal.
+- Empty names.
+- Excessive length.
+- Unicode control characters.
+- Hidden or misleading extensions.
+- Repeated .pdf extensions.
+- Unsafe server-provided filenames.
+
+Optionally calculate SHA-256 hashes for duplicate detection.
+
+Duplicate options:
+
+- Keep both.
+- Skip identical files.
+- Notify about duplicate.
+- Ask before replacing a user-authorized file.
+
+Default: Never overwrite.
+
+Do not automatically extract Aadhaar numbers, PAN numbers, passwords, application numbers or phone numbers into filenames.
+
+============================================================
+14. PDF QUALITY SETTINGS
+============================================================
+
+Provide:
+
+- Original quality.
+- High quality.
+- Balanced.
+- Small file size.
+- Custom quality where supported.
+
+For raster-based conversion, support:
+
+- 150 DPI.
+- 200 DPI.
+- 300 DPI.
+- 600 DPI where practical and safe.
+
+Default:
+
+Preserve original vector content.
+Use high quality for raster conversion.
+
+Do not rasterize vector PDFs merely to implement DPI settings.
+
+Support:
+
+- Original color.
+- Grayscale.
+- Black and white.
+- Optional compression.
+
+Never apply aggressive compression by default.
+
+Preserve readability of:
+
+- Small examination form text.
+- Photographs.
+- QR codes.
+- Barcodes.
+- Signature images.
+- Official stamps.
+- Hindi text.
+- Gujarati text.
+- Unicode characters.
+
+Process large documents incrementally.
+
+Avoid loading the entire document into RAM when streaming is possible.
+
+Handle image EXIF rotation and oversized images safely.
+
+Do not allow image decompression to exhaust available device memory.
+
+============================================================
+15. NOTIFICATIONS
+============================================================
+
+Example success notification:
+
+QuickPDF
+PDF saved successfully
+
+Examination_Application.pdf
+Downloads • 3 pages • 428 KB
+
+[Open] [Share] [Rename]
+
+Implement relevant actions:
+
+- Open PDF.
+- Share PDF.
+- Rename PDF.
+- Cancel processing.
+- Retry when safe.
+- Progress for long-running operations.
+- Failure notification.
+- Duplicate notification.
+
+Use Android notification channels.
+
+Request POST_NOTIFICATIONS appropriately.
+
+If notification permission is denied:
+
+- PDF saving must continue to work.
+- Provide appropriate visual confirmation when feasible.
+- Make the saved document available in local history.
+
+Privacy options:
+
+- Hide filenames on lock screen.
+- Hide document details.
+- Generic success notification.
+- Disable success notifications.
+- Configure failure notifications.
+
+Do not claim completion before validating and publishing the actual file.
+
+If a document is preserved in original dimensions because of official document protection, indicate that appropriately.
+
+============================================================
+16. UI AND UX DESIGN
+============================================================
+
+Create a professional, polished native Material 3 interface.
+
+Design principles:
+
+- Clean.
+- Modern.
+- Minimal.
+- Fast.
+- Functional.
+- Accessible.
+- No unnecessary decorative animations.
+- No unnecessary onboarding.
+- No account creation.
+- No advertisements.
+- No visual clutter.
+
+Suggested app icon:
+
+A clean PDF document symbol combined with a downward download arrow.
+
+Create the icon using lightweight native vector resources.
+
+Support:
+
+- System light mode.
+- System dark mode.
+- Manual light mode.
+- Manual dark mode.
+- Material You dynamic colors where supported.
+- Large accessibility font sizes.
+- Android 16 edge-to-edge layout.
+- TalkBack labels.
+- Portrait and landscape device orientation.
+- Samsung One UI compatibility.
+
+Use rounded Material 3 components, clean typography, consistent spacing and meaningful icons.
+
+Primary bottom navigation:
+
+Home | History | Settings
+
+------------------------------------------------------------
+HOME SCREEN
+------------------------------------------------------------
+
++--------------------------------------+
+| QuickPDF                        (?)  |
+|                                      |
+| Ready to save documents              |
+|                                      |
+| DEFAULT CONVERSION                   |
+|                                      |
+| Mode            Instant Save         |
+| Paper size      A4                   |
+| Orientation     Portrait             |
+| Quality         High                 |
+| Destination     Downloads            |
+|                                      |
+| Official Document Protection    ON   |
+|                                      |
+| [ Change Quick Settings ]            |
+|                                      |
+| [ Open Document Browser ]            |
+| [ Convert Existing File ]            |
+| [ Paste Document Link ]              |
+| [ Images to PDF ]                    |
+|                                      |
+| RECENT DOWNLOADS                     |
+|                                      |
+| Application.pdf                (...) |
+| 3 pages • 428 KB                     |
+|                                      |
+| Home       History       Settings    |
++--------------------------------------+
+
+Provide appropriate empty states.
+
+Do not show fake example download history in the installed application.
+
+------------------------------------------------------------
+QUICK SETTINGS BOTTOM SHEET
+------------------------------------------------------------
+
++--------------------------------------+
+| Save as PDF                          |
+|                                      |
+| Filename                             |
+| [ Examination_Application        ]  |
+|                                      |
+| Paper size       [ A4           v ]  |
+| Orientation      [ Portrait     v ]  |
+| Quality          [ High         v ]  |
+| Destination      [ Downloads    v ]  |
+|                                      |
+| [ ] Preview before saving            |
+| [ ] Remember these settings          |
+|                                      |
+| [ Cancel ]           [ Save PDF ]    |
++--------------------------------------+
+
+Display additional advanced controls only when requested.
+
+------------------------------------------------------------
+INSTANT SAVE PROCESSING
+------------------------------------------------------------
+
+Do not open the full application unnecessarily.
+
+If short processing UI is genuinely required:
+
++--------------------------------------+
+| QuickPDF                             |
+| Saving document...                   |
+|                                      |
+| Processing available PDF content     |
+|                                      |
+| [ Cancel ]                           |
++--------------------------------------+
+
+For longer operations, provide appropriate progress.
+
+Do not display fabricated percentages when the total work is unknown.
+
+------------------------------------------------------------
+DOCUMENT ACQUISITION FAILURE
+------------------------------------------------------------
+
+Example:
+
++--------------------------------------+
+| Document unavailable                 |
+|                                      |
+| Chrome shared a temporary document   |
+| link rather than the actual file.    |
+|                                      |
+| QuickPDF cannot access this private  |
+| browser session directly.            |
+|                                      |
+| [ Use Virtual PDF Printer ]          |
+| [ Open in QuickPDF Browser ]         |
+| [ Return to Chrome ]                 |
++--------------------------------------+
+
+Only display fallback actions that are actually implemented and available.
+
+------------------------------------------------------------
+HISTORY SCREEN
+------------------------------------------------------------
+
++--------------------------------------+
+| Download History              Search |
+|                                      |
+| Today                                |
+|                                      |
+| Application.pdf                (...) |
+| 3 pages • 428 KB                     |
+|                                      |
+| Admit_Card.pdf                 (...) |
+| 1 page • 212 KB                      |
+|                                      |
+| Yesterday                            |
+|                                      |
+| Receipt.pdf                    (...) |
+| 2 pages • 315 KB                     |
+|                                      |
+| Home       History       Settings    |
++--------------------------------------+
+
+History actions:
+
+- Open.
+- Share.
+- Rename.
+- View document details.
+- Remove from history.
+- Delete file after confirmation.
+- Check actual availability.
+- Search.
+- Sort.
+- Filter.
+
+If a file has been moved or deleted externally, reflect that state.
+
+Do not automatically delete documents.
+
+------------------------------------------------------------
+SETTINGS SCREEN
+------------------------------------------------------------
+
++--------------------------------------+
+| Settings                             |
+|                                      |
+| DOWNLOAD BEHAVIOR                    |
+| Operation mode          Instant Save |
+| Return to source app              ON |
+|                                      |
+| DOCUMENT SETTINGS                    |
+| Paper size                        A4 |
+| Orientation                 Portrait |
+| Quality                         High |
+| Scaling                  Fit to page |
+| Margins                    Automatic |
+| Official Document Protection      ON |
+|                                      |
+| STORAGE                              |
+| Destination                Downloads |
+| Filename                    Automatic|
+| Duplicate handling         Keep both |
+|                                      |
+| NOTIFICATIONS                        |
+| Success notification              ON |
+| Lock screen privacy               ON |
+|                                      |
+| APPEARANCE                           |
+| Theme                         System |
+| Dynamic colors                    ON |
+|                                      |
+| ADVANCED                             |
+| Virtual PDF printer            Setup |
+| Document browser            Settings |
+| Guided automation           Optional |
+|                                      |
+| PRIVACY                              |
+| Save history                      ON |
+| Clear history                        |
+| Clear temporary files                |
+| Clear browser data                   |
+|                                      |
+| ABOUT                                |
+| Version                              |
+| Licenses                             |
+| Permissions                          |
+| Technical limitations                |
+| Help                                 |
++--------------------------------------+
+
+These wireframes are conceptual.
+
+Improve visual quality without introducing unnecessary steps.
+
+All buttons, settings, navigation and controls must be connected to real application functionality.
+
+Do not use placeholder buttons for unimplemented features.
+
+============================================================
+17. ADDITIONAL LIGHTWEIGHT FEATURES
+============================================================
+
+Include when technically feasible:
+
+- Open existing PDFs.
+- Convert images into PDF.
+- Combine selected images into one PDF.
+- Reorder selected images.
+- Preview PDF pages.
+- Inspect basic PDF metadata.
+- Detect page dimensions.
+- Count pages.
+- Detect potentially blank output.
+- Detect incomplete downloads.
+- Optional duplicate detection.
+- Reuse previous conversion settings.
+- Settings presets.
+- Import/export non-sensitive settings.
+- Home screen shortcut for document browser.
+- Home screen shortcut for document conversion.
+- User-controlled download history.
+- Search and sort history.
+- Display total size of QuickPDF-created files.
+- Automatically clean abandoned temporary files.
+
+Suggested presets:
+
+GOVERNMENT APPLICATION
+A4 portrait
+High quality
+Official Document Protection enabled
+
+OFFICIAL CERTIFICATE
+Preserve original document bytes
+
+WEBPAGE
+A4
+Automatic pagination
+
+LANDSCAPE DOCUMENT
+A4 landscape
+
+SMALL PDF
+Balanced compression
+
+CUSTOM
+User-defined settings
+
+Do not turn QuickPDF into a heavy general-purpose PDF editor.
+
+The primary objective remains reliable one-tap downloading.
+
+============================================================
+18. SECURITY AND PRIVACY
+============================================================
+
+Treat all documents as confidential.
+
+Government examination applications may contain:
+
+- Aadhaar information.
+- PAN information.
+- Phone numbers.
+- Email addresses.
+- Home addresses.
+- Photographs.
+- Signatures.
+- Roll numbers.
+- Dates of birth.
+- Sensitive personal information.
+
+Mandatory security requirements:
+
+- No remote document processing.
+- No automatic uploads.
+- No third-party cloud storage.
+- No telemetry.
+- No analytics.
+- No browsing history collection by third parties.
+- No password interception.
+- No OTP interception.
+- No Chrome cookie extraction.
+- No unauthorized browser access.
+- No public exposure of temporary files.
+- No insecure exported components.
+- No authentication tokens in logs.
+- No sensitive document contents in crash logs.
+- Disable unnecessary cloud backup.
+- Restrict component permissions.
+- Validate incoming intents and URIs.
+- Restrict WebView file access.
+- Restrict WebView content access.
+- Disable WebView debugging in release builds.
+- Never ignore SSL errors.
+- Never execute untrusted downloaded code.
+- Use bounded downloads.
+- Use bounded processing limits.
+- Protect against malicious PDF files.
+- Protect against malicious HTML.
+- Protect against JavaScript bridge abuse.
+- Protect against path traversal.
+- Protect against unauthorized content provider access.
+- Protect against arbitrary local file reads.
+- Protect against decompression and memory exhaustion attacks.
+
+Use Android Keystore only when necessary for legitimate secret storage.
+
+Do not store raw credentials.
+
+Use secure PendingIntent configurations.
+
+Use explicit intents for internal operations where appropriate.
+
+Validate all external intent extras.
+
+Do not blindly request permissions at first launch.
+
+Request permissions only when the corresponding feature is used.
+
+Do not add Firebase Crashlytics or analytics for debugging.
+
+Only use sanitized local diagnostics.
+
+Never upload real user documents into the Google AI Studio development environment.
+
+============================================================
+19. PERFORMANCE AND APK SIZE
+============================================================
+
+The application should remain lightweight.
+
+Preferred APK size:
+
+Excellent: Below 15 MB
+Acceptable: Below 30 MB
+Maximum preferred: Below 50 MB
+
+Exceed these targets only with documented justification.
+
+Do not sacrifice security or document accuracy merely to reduce APK size.
+
+Requirements:
+
+- Fast cold startup.
+- Minimal idle memory consumption.
+- No continuous background polling.
+- No permanently running foreground services.
+- No unnecessary scheduled jobs.
+- No unnecessary wake locks.
+- No repeated webpage fetching.
+- No unnecessary PDF re-encoding.
+- Stream large files.
+- Use bounded concurrency.
+- Cancel abandoned operations.
+- Close every stream.
+- Close every file descriptor.
+- Release rendering resources.
+- Destroy unused WebViews.
+- Avoid retaining large bitmaps.
+- Avoid excessive recomposition.
+- Use lazy loading for history and previews.
+
+Prefer native Android PDF APIs where suitable.
+
+Investigate their limitations before choosing additional libraries.
+
+Avoid:
+
+- Electron.
+- Flutter runtime.
+- React Native runtime.
+- Embedded Chromium engines.
+- Bundled AI models.
+- Large OCR engines.
+- Heavy commercial PDF SDKs.
+- Unnecessary dependencies.
+
+If an additional PDF library is needed, verify:
+
+- Source authenticity.
+- Maintenance status.
+- License.
+- Known security advisories.
+- APK size impact.
+- Transitive dependencies.
+- Android 16 compatibility.
+- Google AI Studio compatibility.
+
+Use reputable dependencies from official Maven or Google repositories.
+
+Pin compatible dependency versions.
+
+Do not execute unknown installation scripts.
+
+============================================================
+20. TECHNICAL ARCHITECTURE
+============================================================
+
+Use a maintainable single-module Kotlin architecture.
+
+Suggested logical components:
+
+MainActivity
+ShareIntentRouter
+ShareIntentParser
+DocumentAcquisitionEngine
+DocumentTypeDetector
+DirectPdfHandler
+SecureDownloadHandler
+HtmlConversionEngine
+BrowserDocumentHandler
+PdfValidationEngine
+PdfTransformationEngine
+OfficialDocumentProtection
+PdfMetadataReader
+ImageToPdfEngine
+FilenameGenerator
+DuplicateDetector
+DownloadStorageManager
+ConversionJobManager
+QuickPdfNotificationManager
+QuickPdfPrintService
+SettingsRepository
+HistoryRepository
+TemporaryFileManager
+
+These may be separate Kotlin classes and packages within the single Android module.
+
+Use:
+
+- Kotlin coroutines.
+- Structured concurrency.
+- Kotlin Flow.
+- ViewModels.
+- Jetpack Compose.
+- AndroidX.
+- DataStore for settings.
+- Room only if justified for local history.
+
+Use official Android APIs whenever possible.
+
+Avoid unnecessary enterprise-level architecture.
+
+Use supported foreground processing or appropriate user-initiated job mechanisms when long-running operations genuinely require them.
+
+Respect Android 16 restrictions concerning:
+
+- Background execution.
+- Foreground services.
+- Service types.
+- Background activity launches.
+- Temporary URI permissions.
+- Job execution.
+- Notifications.
+
+Do not blindly use WorkManager for every small conversion.
+
+Stage shared content before temporary authorization expires.
+
+Prevent concurrent operations from overwriting each other's temporary files.
+
+Use unique operation identifiers and explicit processing states.
+
+Suggested operation states:
+
+RECEIVED
+VALIDATING
+ACQUIRING
+PROCESSING
+SAVING
+VERIFYING
+COMPLETED
+FAILED
+CANCELLED
+
+Make retries safe and idempotent wherever practical.
+
+============================================================
+21. BUG AND EDGE CASE TEST MATRIX
+============================================================
+
+Create automated tests and manual test scenarios.
+
+Use only synthetic examination forms and synthetic test documents.
+
+Never use real government credentials, real applicant information or actual examination submission systems for automated testing.
+
+INPUT AND SHARING:
+
+- Actual PDF shared from Chrome.
+- PDF shared from Samsung Internet.
+- PDF shared from Firefox.
+- PDF shared from Android Files.
+- PDF shared from PDF viewer.
+- HTTPS PDF URL.
+- URL without .pdf extension.
+- External Chrome blob URL.
+- Own WebView blob URL.
+- Shared data URL.
+- Authenticated document.
+- Expired authentication session.
+- POST-generated document.
+- Popup-generated document.
+- Embedded iframe document.
+- PDF.js document.
+- JavaScript-generated document.
+- Incorrect MIME type.
+- Missing MIME type.
+- Missing filename.
+- Multiple files.
+- Empty shared content.
+- Revoked URI permissions.
+- Chrome shares URL instead of PDF bytes.
+- Multiple rapid share operations.
+- Existing activity receiving a new intent.
+
+PDF PROCESSING:
+
+- Single-page document.
+- Multi-page document.
+- A4 portrait.
+- A4 landscape.
+- A3 converted to A4.
+- Letter converted to A4.
+- Mixed page sizes.
+- Mixed orientations.
+- Digitally signed document.
+- Password-protected document.
+- Interactive PDF forms.
+- PDF containing hyperlinks.
+- PDF containing annotations.
+- Scanned PDF.
+- Vector PDF.
+- Corrupted PDF.
+- Truncated PDF.
+- Empty PDF.
+- Very large PDF.
+- Unusual PDF metadata.
+- Hindi and Gujarati text.
+- Small QR codes.
+- Barcodes.
+- Photographs.
+- Official stamps.
+- Malicious or malformed PDF fixtures.
+
+NETWORK:
+
+- No internet.
+- Slow internet.
+- Interrupted network.
+- Invalid TLS certificate.
+- HTTP 401.
+- HTTP 403.
+- HTTP 404.
+- HTTP 429.
+- HTTP 500.
+- Redirect loop.
+- Expired download URL.
+- Unexpected login page.
+- CAPTCHA page.
+- HTML masquerading as PDF.
+- Unknown Content-Length.
+- Unsupported response encoding.
+- Unsafe redirects.
+- Excessively large response.
+
+STORAGE:
+
+- Downloads available.
+- Low storage.
+- Completely full storage.
+- Invalid filename.
+- Duplicate filename.
+- Identical duplicate document.
+- File deleted externally.
+- File renamed externally.
+- Removed SD card.
+- Revoked SAF permissions.
+- Process killed during writing.
+- Device restarted during processing.
+- Interrupted output publishing.
+- Abandoned temporary files.
+
+ANDROID SYSTEM BEHAVIOR:
+
+- Android 16.
+- Android 15.
+- Android 14.
+- Minimum supported Android version.
+- Samsung One UI.
+- App in background.
+- Screen rotation during conversion.
+- Multi-window mode.
+- Dark mode.
+- Battery saver.
+- Low-memory conditions.
+- Notification permission denied.
+- PrintService disabled.
+- Print job cancelled.
+- Multiple share requests.
+- Application process killed.
+- Accessibility disabled if optional automation exists.
+- App resumed from notification.
+- Source app no longer available.
+
+SECURITY:
+
+- Malicious content URI.
+- Unauthorized file access.
+- Unsafe JavaScript input.
+- File path traversal.
+- Sensitive information in logs.
+- Invalid HTTPS certificates.
+- Disallowed file URLs.
+- Oversized downloads.
+- Malicious redirects.
+- Unsafe exported components.
+- Untrusted intent parameters.
+- Resource exhaustion.
+- Unsafe filenames.
+- Invalid custom page dimensions.
+
+UI TESTING:
+
+- All navigation tabs.
+- Every settings control.
+- All four operation modes.
+- Bottom sheet behavior.
+- Cancel operation.
+- Retry operation.
+- Preview.
+- Empty history.
+- Large history.
+- Large font size.
+- Landscape orientation.
+- Light and dark themes.
+- TalkBack labels.
+- Edge-to-edge layout.
+- Keyboard overlap.
+- Long filenames.
+
+============================================================
+22. OUTPUT VALIDATION
+============================================================
+
+A file must not be considered successfully saved merely because its filename ends in .pdf.
+
+Before reporting success:
+
+- Check actual document format.
+- Confirm complete output writing.
+- Confirm non-zero file size.
+- Confirm PDF parsing or rendering succeeds where supported.
+- Confirm page count where available.
+- Confirm expected page dimensions when transforming.
+- Detect unexpectedly blank pages.
+- Check for unintended clipping.
+- Confirm final Downloads entry exists.
+- Confirm the saved document can be reopened.
+- Verify the output is not an HTML error page.
+
+For encrypted documents, distinguish password protection from corruption.
+
+Do not falsely mark encrypted PDFs as corrupt.
+
+For byte-preserving operations:
+
+Compare source and output SHA-256 hashes.
+
+For transformed documents, test:
+
+- Text retention.
+- Page geometry.
+- Aspect ratio.
+- QR readability where practical.
+- Barcode readability where practical.
+- Cropping.
+- Visual consistency.
+- Font rendering.
+
+Generate representative rendered page previews in the available test environment.
+
+Inspect them when possible.
+
+Do not claim visual inspection unless actually performed.
+
+============================================================
+23. GOOGLE AI STUDIO BUILD REQUIREMENTS
+============================================================
+
+Use the current Google AI Studio Android workspace as the primary development environment.
+
+Create a complete standard Gradle-based Android project.
+
+Expected files include, where supported:
+
+settings.gradle.kts
+build.gradle.kts
+gradle.properties
+gradle/
+gradlew
+gradlew.bat
+app/
+AndroidManifest.xml
+README.md
+LICENSE
+CHANGELOG.md
+PRIVACY.md
+SECURITY.md
+CAPABILITY_MATRIX.md
+TEST_REPORT.md
+BUILD_INSTRUCTIONS.md
+INSTALLATION.md
+
+Include all required Kotlin source files, resources, settings and dependencies.
+
+Do not manually replace working AI Studio build scaffolding unnecessarily.
+
+Preserve compatibility with the existing managed build environment.
+
+Use mutually compatible stable versions of:
+
+- Kotlin.
+- Android Gradle Plugin.
+- Gradle.
+- Android SDK.
+- Jetpack Compose.
+- Material 3.
+- JDK.
+
+Use compileSdk and targetSdk 36 when supported.
+
+Use minSdk 29.
+
+If API 36 is unavailable in the current workspace, report the actual SDK versions and the reason.
+
+Do not silently downgrade the target SDK.
+
+Do not enable unnecessary integrations.
+
+Specifically:
+
+- No Firebase provisioning.
+- No Firestore provisioning.
+- No Firebase AI Logic.
+- No Firebase Authentication.
+- No Google Cloud backend.
+- No Gemini API.
+- No Cloud Run.
+- No paid external build service.
+
+Do not publish the application publicly without my approval.
+
+============================================================
+24. GOOGLE AI STUDIO EMULATOR TESTING
+============================================================
+
+Use the available Google AI Studio cloud Android emulator.
+
+Test the actual native Android application rather than a simulated web interface.
+
+Perform all feasible tests:
+
+- Launch the app.
+- Inspect native UI.
+- Verify navigation.
+- Verify settings persistence.
+- Verify PDF generation.
+- Verify local storage.
+- Verify application permissions.
+- Verify notification behavior.
+- Verify history operations.
+- Verify page dimensions.
+- Verify duplicate handling.
+- Verify file reopening.
+- Verify cancellation.
+- Verify dark mode.
+- Verify orientation changes.
+- Verify PDF transformations.
+
+Where possible, create synthetic test fixtures representing:
+
+1. A normal government application PDF.
+2. A multi-page examination form.
+3. A landscape document.
+4. A protected or signed document.
+5. An HTML application confirmation.
+6. A temporary generated document.
+7. A blob-generated document.
+8. A damaged PDF.
+9. A Unicode-heavy document.
+10. A document containing QR codes and barcodes.
+
+Where supported, simulate actual Android share intents.
+
+Test real manifest intent registration.
+
+Do not add a fake testing button and claim it proves Chrome Sharesheet integration.
+
+If browser testing is unavailable in the emulator:
+
+- Test share parsing with synthetic intents.
+- Test all independently testable components.
+- Mark actual Chrome integration as runtime unverified.
+- Provide a real-device verification checklist.
+
+If system print settings are unavailable, mark PrintService runtime verification as pending.
+
+Do not claim that the emulator represents Samsung One UI.
+
+Do not claim that API 36 was tested unless the emulator actually runs API 36.
+
+============================================================
+25. APK BUILD AND DELIVERY
+============================================================
+
+My final requirement is a functional application installable on my physical Android phone.
+
+I do not want to use GitHub.
+
+I do not want to install Android Studio on my PC merely to obtain the application.
+
+Investigate and use the official delivery mechanisms available in the current Google AI Studio workspace.
+
+Preferred priority:
+
+OPTION A: DIRECT APK EXPORT
+
+If Google AI Studio genuinely supports direct APK export in the current workspace:
+
+- Build the APK.
+- Verify that the file exists.
+- Verify that the APK is installable.
+- Verify its signing status.
+- Provide the actual supported download mechanism.
+
+Suggested filename:
+
+QuickPDF-v1.0.0.apk
+
+Provide SHA-256 checksum if accessible.
+
+Do not invent an APK link.
+
+Do not disguise an Android project ZIP as an APK.
+
+OPTION B: INSTALL ON DEVICE
+
+If APK download is not exposed but Google AI Studio provides Install on Device:
+
+- Complete the verified Android build.
+- Make the app available through the official device installation feature.
+- Provide exact steps for USB installation through a compatible desktop browser using Google's supported WebUSB/ADB workflow.
+- Explain that local Android Studio is not required.
+
+Provide only the necessary steps.
+
+OPTION C: SOURCE PROJECT EXPORT
+
+If direct APK export is unavailable:
+
+- Ensure the full Android project can be exported as a ZIP.
+- Include complete build configuration.
+- Include all required source files.
+- Include all required resources.
+- Include Gradle wrapper where supported.
+- Ensure the project is portable.
+
+Explain the shortest official installation or build method available.
+
+Do not require GitHub as an alternative.
+
+Do not use private AI Studio endpoints, unauthorized internal artifact extraction or fabricated download methods.
+
+OPTION D: GOOGLE PLAY INTERNAL TESTING
+
+This is not my preferred delivery method.
+
+Do not create a Google Play Developer account.
+
+Do not require registration fees.
+
+Do not publish anything automatically.
+
+Only explain this option if genuinely relevant and clearly identify any costs or account requirements.
+
+SIGNING REQUIREMENTS:
+
+- Clearly distinguish debug builds from release builds.
+- Never publish private signing keys.
+- Never embed signing passwords in source code.
+- Preserve signing identity across updates where the platform supports it.
+- Explain any managed-signing limitations.
+- Explain if changing signing keys would prevent updating the installed application.
+
+Do not claim production signing unless verified.
+
+============================================================
+26. DEVELOPMENT EXECUTION PLAN
+============================================================
+
+Do not attempt to generate only a beautiful interface while leaving the essential acquisition functionality incomplete.
+
+Proceed in logical milestones.
+
+MILESTONE 1 — ENVIRONMENT AND FEASIBILITY
+
+- Inspect AI Studio workspace.
+- Confirm native Android build.
+- Investigate official APIs.
+- Establish feasibility matrix.
+- Select appropriate dependencies.
+- Configure Android project.
+- Establish an initial successful build.
+
+MILESTONE 2 — CORE INSTANT SAVE
+
+- Implement Android share intent reception.
+- Implement actual PDF acquisition.
+- Implement secure temporary staging.
+- Implement MediaStore Downloads saving.
+- Implement automatic naming.
+- Implement duplicate handling.
+- Implement notifications.
+- Implement Instant Save mode.
+- Validate actual file output.
+
+This is the most important milestone.
+
+MILESTONE 3 — PDF PROCESSING
+
+- Implement paper dimensions.
+- Implement orientation.
+- Implement scaling.
+- Implement margins.
+- Implement page range.
+- Implement document protection.
+- Implement metadata detection.
+- Implement quality settings.
+- Implement image-to-PDF conversion.
+
+MILESTONE 4 — APPLICATION SETTINGS AND HISTORY
+
+- Implement all four operating modes.
+- Implement persistent settings.
+- Implement presets.
+- Implement history.
+- Implement file management actions.
+- Implement privacy settings.
+- Implement quick settings.
+
+MILESTONE 5 — ADVANCED ACQUISITION
+
+- Implement direct URL handling.
+- Implement secure network behavior.
+- Implement HTML conversion where supported.
+- Implement optional document browser.
+- Implement supported popup handling.
+- Implement supported blob handling.
+- Implement appropriate authentication-session limitations.
+
+MILESTONE 6 — VIRTUAL PRINTER AND FALLBACKS
+
+- Implement PrintService where supported.
+- Implement actual printer registration.
+- Implement print-job PDF saving.
+- Investigate optional guided automation.
+- Implement safe image capture fallback where practical.
+- Document unsupported capabilities.
+
+MILESTONE 7 — POLISH AND OPTIMIZATION
+
+- Polish Material 3 interface.
+- Verify accessibility.
+- Optimize startup.
+- Optimize memory usage.
+- Optimize APK size.
+- Remove unused dependencies.
+- Improve error messages.
+- Perform security review.
+
+MILESTONE 8 — TESTING AND DELIVERY
+
+- Execute all feasible automated tests.
+- Execute available emulator tests.
+- Inspect representative PDF previews.
+- Fix discovered bugs.
+- Build final installable application.
+- Verify actual output.
+- Prepare official device installation or APK export.
+- Complete documentation.
+
+After each major milestone:
+
+- Build the application.
+- Inspect build errors.
+- Fix compilation issues.
+- Run relevant tests.
+- Preserve already-working features.
+- Avoid unnecessary architectural rewrites.
+- Maintain a development status document.
+
+If a later feature fails, do not destroy the working primary application.
+
+Use available workspace history or checkpoints if supported.
+
+Do not require GitHub checkpoints.
+
+Continue development without stopping at every minor decision.
+
+Only request my approval when genuinely required, such as:
+
+- External account authorization.
+- Sensitive Android permissions.
+- Paid services.
+- Public publishing.
+- Major changes to the application concept.
+
+If execution limits interrupt development, maintain a clear DEVELOPMENT_STATUS.md containing:
+
+- Completed milestones.
+- Current build status.
+- Current bugs.
+- Remaining implementation.
+- Next exact development action.
+
+Do not fabricate completed milestones.
+
+============================================================
+27. FINAL ACCEPTANCE CRITERIA
+============================================================
+
+The application must meet the following requirements where supported:
+
+1. QuickPDF is a real native Android application.
+2. QuickPDF appears in the real Android Sharesheet.
+3. Actual PDFs can be shared from supported applications.
+4. Shared PDFs are saved directly to Downloads.
+5. Instant Save mode avoids unnecessary confirmation.
+6. A4 portrait defaults are applied when safe.
+7. Digitally signed documents are preserved by default.
+8. Existing documents are not overwritten.
+9. Saved PDFs can be reopened.
+10. Notifications work when permitted.
+11. The source application is restored where supported.
+12. Settings control actual conversion behavior.
+13. History reflects real downloaded files.
+14. Inaccessible Chrome content is correctly identified.
+15. Safe alternatives are provided when direct saving fails.
+16. Supported virtual printer functionality works through Android's actual printing system.
+17. No unnecessary permissions are requested.
+18. No documents are uploaded externally.
+19. No Firebase or AI API is required.
+20. No account registration is required.
+21. No paid runtime service is required.
+22. The application is lightweight.
+23. Android 16 compatibility is verified to the extent possible.
+24. The application can be installed through an officially supported mechanism.
+25. The complete project remains exportable without GitHub.
+26. Every claimed feature has implementation and verification evidence.
+
+Do not mark unsupported features as completed merely because their interface exists.
+
+============================================================
+28. FINAL DELIVERY REPORT
+============================================================
+
+At completion, provide:
+
+1. Application name.
+2. Application version.
+3. Package name.
+4. Project structure.
+5. Minimum Android API.
+6. Target Android API.
+7. Compile Android API.
+8. Actual APK size, if accessible.
+9. APK SHA-256 checksum, if accessible.
+10. APK signing status.
+11. Actual installation method.
+12. Actual APK export availability.
+13. Source ZIP export availability.
+14. Implemented feature list.
+15. Partially implemented feature list.
+16. Unsupported feature list.
+17. Automated test results.
+18. Emulator test results.
+19. Manual real-device testing requirements.
+20. Security audit findings.
+21. Requested permissions and justifications.
+22. Dependency and license list.
+23. Known bugs.
+24. Chrome-specific limitations.
+25. Google AI Studio-specific limitations.
+26. Samsung One UI verification status.
+27. Exact physical-device installation instructions.
+28. Future application update instructions.
+
+Classify every important feature as:
+
+- Implemented and runtime verified.
+- Implemented and compile verified.
+- Implemented but runtime unverified.
+- Partially implemented.
+- Unsupported by Android or browser restrictions.
+- Unsupported by Google AI Studio restrictions.
+- Not implemented.
+
+Do not hide technical limitations.
+
+============================================================
+29. NON-NEGOTIABLE FINAL INSTRUCTIONS
+============================================================
+
+My primary objective is not a visually impressive application that cannot actually obtain documents.
+
+My primary objective is:
+
+A dependable, lightweight, privacy-preserving Android utility that reduces PDF downloading and printing steps to the minimum technically possible, while preserving the accuracy and integrity of official government examination documents.
+
+Prioritize:
+
+1. Actual Android sharing integration.
+2. Reliable PDF acquisition.
+3. Automatic direct saving to Downloads.
+4. Correct A4 portrait output when safe.
+5. Original document protection.
+6. Minimum user interaction.
+7. Security and privacy.
+8. Reliable fallback workflows.
+9. Low resource usage.
+10. Native Android installation.
+
+Never substitute working functionality with simulated UI.
+
+Never add a server or AI API to solve a problem that should be handled locally.
+
+Never pretend to have access to Chrome's private browser data.
+
+Never report a successful download unless a valid document has actually been saved.
+
+Do not stop after generating a plan.
+
+START NOW.
+
+Inspect the current Google AI Studio native Android environment, establish the technical feasibility matrix, and proceed with actual implementation, compilation, testing and debugging.
