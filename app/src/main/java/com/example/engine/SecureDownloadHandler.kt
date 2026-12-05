@@ -3,6 +3,7 @@ package com.example.engine
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import android.webkit.CookieManager
 import com.example.model.AcquisitionFailure
 import com.example.model.FailureCategory
 import kotlinx.coroutines.Dispatchers
@@ -170,8 +171,14 @@ class SecureDownloadHandler(
         if (!userAgent.isNullOrBlank()) {
           reqBuilder.header("User-Agent", userAgent)
         }
-        if (!cookieHeader.isNullOrBlank()) {
-          reqBuilder.header("Cookie", cookieHeader)
+        // WebView selected cookieHeader for the initial URL only.
+        val requestCookies = if (redirectCount > 0 && cookieHeader != null) {
+          CookieManager.getInstance().getCookie(currentUrl)
+        } else {
+          cookieHeader
+        }
+        if (!requestCookies.isNullOrBlank()) {
+          reqBuilder.header("Cookie", requestCookies)
         }
 
         val call = client.newCall(reqBuilder.build())

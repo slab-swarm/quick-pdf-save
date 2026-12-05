@@ -66,6 +66,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import com.example.engine.DocumentTypeDetector
 import com.example.engine.HtmlConversionEngine
 import com.example.model.QuickPdfSettings
 import org.json.JSONObject
@@ -490,6 +491,11 @@ fun DocumentBrowserScreen(
         Button(
           onClick = {
             val wv = webViewRef ?: return@Button
+            val url = wv.url ?: return@Button
+            if (DocumentTypeDetector.hasPdfPath(url)) {
+              onDownloadUrlWithSession(url, CookieManager.getInstance().getCookie(url), wv.settings.userAgentString)
+              return@Button
+            }
             runCatching {
               val (opDir, outFile) = onCreateStagingPair("webview_capture", ".pdf")
               HtmlConversionEngine.captureLiveWebViewToPdf(wv, outFile, settings)
