@@ -71,13 +71,24 @@ object DocumentTypeDetector {
   fun hasPdfPath(url: String): Boolean =
     runCatching { URI(url).path?.endsWith(".pdf", ignoreCase = true) == true }.getOrDefault(false)
 
-  fun detectDownload(file: File, requestedUrl: String, finalUrl: String, mime: String?, filename: String?): DetectedContentType {
+  fun sharedPdfUrl(urls: List<String>): String? =
+    urls.firstOrNull { it.startsWith("https://", ignoreCase = true) && hasPdfPath(it) }
+
+  fun detectDownload(
+    file: File,
+    requestedUrl: String,
+    finalUrl: String,
+    mime: String?,
+    filename: String?,
+    allowImageResponse: Boolean = true,
+  ): DetectedContentType {
     val detected = detectFromFile(file)
     when (detected) {
       DetectedContentType.PDF, DetectedContentType.HTML_CAPTCHA_PAGE,
       DetectedContentType.HTML_LOGIN_OR_AUTH_PAGE, DetectedContentType.HTML_ERROR_PAGE -> return detected
       else -> Unit
     }
+    if (!allowImageResponse && isImageType(detected)) return DetectedContentType.EXPECTED_PDF_MISSING
     val expectsPdf = hasPdfPath(requestedUrl) || hasPdfPath(finalUrl) ||
       mime.equals("application/pdf", ignoreCase = true) || filename?.endsWith(".pdf", ignoreCase = true) == true
     return if (expectsPdf) DetectedContentType.EXPECTED_PDF_MISSING else detected

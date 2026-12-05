@@ -31,6 +31,20 @@ class PdfDownloadDetectionTest {
     assertEquals(DetectedContentType.HTML_DOCUMENT, detect("$page?next=notice.pdf", page))
   }
 
+  @Test fun picksPdfLinkFromMixedShareAndLeavesImageOnlyShareAlone() {
+    assertEquals(pdf, DocumentTypeDetector.sharedPdfUrl(listOf("https://example.org/logo.png", pdf)))
+    assertEquals(null, DocumentTypeDetector.sharedPdfUrl(emptyList()))
+  }
+
+  @Test fun pastedImageResponseCannotBecomeADocument() {
+    val file = folder.newFile()
+    file.writeBytes(byteArrayOf(0x89.toByte(), 0x50, 0x4e, 0x47, 13, 10, 26, 10))
+    assertEquals(DetectedContentType.EXPECTED_PDF_MISSING,
+      DocumentTypeDetector.detectDownload(file, page, page, "image/png", null, allowImageResponse = false))
+    assertEquals(DetectedContentType.IMAGE_PNG,
+      DocumentTypeDetector.detectDownload(file, page, page, "image/png", null))
+  }
+
   @Test fun acceptsPdfBytesWithGenericContentType() {
     val file = folder.newFile()
     file.writeText("%PDF-1.7\n")

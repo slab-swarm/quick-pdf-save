@@ -121,6 +121,10 @@ object ShareIntentParser {
     }
 
     val extractedUrls = linkedSetOf<String>()
+    // Some browsers put the link in a ClipData URI or intent.data alongside an image stream.
+    for (uri in listOfNotNull(intent.data) + uris) {
+      if (uri.scheme.equals("https", ignoreCase = true)) extractedUrls += uri.toString()
+    }
     var hasBlob = false
     for (src in textSources) {
       if (src.startsWith("blob:", ignoreCase = true)) {

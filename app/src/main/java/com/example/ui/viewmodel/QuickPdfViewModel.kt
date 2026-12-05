@@ -369,6 +369,7 @@ class QuickPdfViewModel(application: Application) : AndroidViewModel(application
     _showPasteLinkDialog.value = false
     jobManager.startDirectUrlJob(
       url = url,
+      allowImageResponse = false,
       onCompleted = { result ->
         _events.tryEmit(UiEvent.ShowSnackbar("Saved ${result.displayName} to ${result.destinationLabel}"))
       },

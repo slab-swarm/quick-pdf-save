@@ -169,6 +169,7 @@ class ConversionJobManager(
     cookieHeader: String? = null,
     userAgent: String? = null,
     methodOverride: AcquisitionMethod? = null,
+    allowImageResponse: Boolean = true,
     onCompleted: (SavedDocumentResult) -> Unit = {},
     onFailed: (AcquisitionFailure) -> Unit = {},
   ): String {
@@ -188,6 +189,7 @@ class ConversionJobManager(
           settings = effectiveSettings,
           cookieHeader = cookieHeader,
           userAgent = userAgent,
+          allowImageResponse = allowImageResponse,
           onStatus = { msg -> updateState(jobId, OperationState.ACQUIRING, msg) }
         )
 

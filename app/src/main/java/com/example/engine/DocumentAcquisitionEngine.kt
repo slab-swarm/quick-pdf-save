@@ -68,6 +68,11 @@ class DocumentAcquisitionEngine(
 
     // Priority 2: Decoded data: URL bytes (Method D)
     val dataInput = payload.dataUrlBytesFile
+    // Browser shares may attach a favicon or preview alongside the actual PDF link.
+    val pdfUrl = DocumentTypeDetector.sharedPdfUrl(payload.urls)
+    if (pdfUrl != null && dataInput?.detectedType != DetectedContentType.PDF) {
+      return@withContext acquireFromUrl(pdfUrl, payload.operationDir, settings, payload.subject, onStatus = onStatus)
+    }
     if (dataInput != null) {
       return@withContext handleStagedFile(
         staged = dataInput,
@@ -256,6 +261,7 @@ class DocumentAcquisitionEngine(
     subject: String? = null,
     cookieHeader: String? = null,
     userAgent: String? = null,
+    allowImageResponse: Boolean = true,
     onStatus: (String) -> Unit = {},
   ): AcquisitionResult = withContext(Dispatchers.IO) {
     onStatus("Retrieving document over HTTPS…")
@@ -263,7 +269,7 @@ class DocumentAcquisitionEngine(
     when (val dl = secureDownloadHandler.downloadToFile(url, downloadFile, cookieHeader, userAgent)) {
       is DownloadOutcome.Failure -> AcquisitionResult.Failed(dl.failure)
       is DownloadOutcome.Success -> {
-        val detected = DocumentTypeDetector.detectDownload(dl.stagedFile, url, dl.finalUrl, dl.contentType, dl.serverFilename)
+        val detected = DocumentTypeDetector.detectDownload(dl.stagedFile, url, dl.finalUrl, dl.contentType, dl.serverFilename, allowImageResponse)
         when (detected) {
           DetectedContentType.PDF -> {
             AcquisitionResult.ReadyPdf(
