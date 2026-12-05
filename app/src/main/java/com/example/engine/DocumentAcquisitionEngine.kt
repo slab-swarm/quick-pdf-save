@@ -263,7 +263,7 @@ class DocumentAcquisitionEngine(
     when (val dl = secureDownloadHandler.downloadToFile(url, downloadFile, cookieHeader, userAgent)) {
       is DownloadOutcome.Failure -> AcquisitionResult.Failed(dl.failure)
       is DownloadOutcome.Success -> {
-        val detected = DocumentTypeDetector.detectFromFile(dl.stagedFile)
+        val detected = DocumentTypeDetector.detectDownload(dl.stagedFile, url, dl.finalUrl, dl.contentType, dl.serverFilename)
         when (detected) {
           DetectedContentType.PDF -> {
             AcquisitionResult.ReadyPdf(
@@ -316,7 +316,7 @@ class DocumentAcquisitionEngine(
               AcquisitionFailure(
                 category = FailureCategory.CAPTCHA_DETECTED,
                 title = "CAPTCHA verification required",
-                explanation = "The website returned a security/CAPTCHA challenge instead of your PDF. Use Chrome's Virtual PDF Printer or open the page in QuickPDF Browser.",
+                explanation = "Open the link in QuickPDF Browser, complete the website’s security check, then download the original PDF.",
                 sourceUrlForBrowser = url,
                 canOfferVirtualPrinter = true,
                 canOfferDocumentBrowser = true,
@@ -335,6 +335,15 @@ class DocumentAcquisitionEngine(
               )
             )
           }
+          DetectedContentType.EXPECTED_PDF_MISSING -> AcquisitionResult.Failed(
+            AcquisitionFailure(
+              category = FailureCategory.INVALID_OR_CORRUPT_PDF,
+              title = "Website did not send the original PDF",
+              explanation = "Open the link in QuickPDF Browser, complete any website checks, then download the document.",
+              sourceUrlForBrowser = url,
+              canOfferDocumentBrowser = true,
+            )
+          )
           DetectedContentType.HTML_DOCUMENT -> {
             onStatus("Converting accessible webpage to PDF…")
             val htmlString = dl.stagedFile.readText(Charsets.UTF_8)

@@ -2,6 +2,7 @@ package com.example.engine
 
 import java.io.File
 import java.io.InputStream
+import java.net.URI
 import java.util.Locale
 
 enum class DetectedContentType {
@@ -15,6 +16,7 @@ enum class DetectedContentType {
   IMAGE_WEBP,
   PLAIN_TEXT,
   UNKNOWN_BINARY,
+  EXPECTED_PDF_MISSING,
 }
 
 /**
@@ -48,6 +50,7 @@ object DocumentTypeDetector {
     "enter captcha",
     "security code",
     "captcha_image",
+    "firewall captcha authentication",
     "checking your browser",
   )
 
@@ -64,6 +67,21 @@ object DocumentTypeDetector {
     "link has expired",
     "download link expired",
   )
+
+  fun hasPdfPath(url: String): Boolean =
+    runCatching { URI(url).path?.endsWith(".pdf", ignoreCase = true) == true }.getOrDefault(false)
+
+  fun detectDownload(file: File, requestedUrl: String, finalUrl: String, mime: String?, filename: String?): DetectedContentType {
+    val detected = detectFromFile(file)
+    when (detected) {
+      DetectedContentType.PDF, DetectedContentType.HTML_CAPTCHA_PAGE,
+      DetectedContentType.HTML_LOGIN_OR_AUTH_PAGE, DetectedContentType.HTML_ERROR_PAGE -> return detected
+      else -> Unit
+    }
+    val expectsPdf = hasPdfPath(requestedUrl) || hasPdfPath(finalUrl) ||
+      mime.equals("application/pdf", ignoreCase = true) || filename?.endsWith(".pdf", ignoreCase = true) == true
+    return if (expectsPdf) DetectedContentType.EXPECTED_PDF_MISSING else detected
+  }
 
   fun detectFromFile(file: File): DetectedContentType {
     if (!file.exists() || file.length() == 0L) return DetectedContentType.UNKNOWN_BINARY
